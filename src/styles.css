@@ -1,0 +1,252 @@
+/*
+ * Tailwind v4 entry. Keep every @import in this top block.
+ * Web fonts are loaded with <link> in src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Clicheck design system — industrial, high-contrast, quick to scan.
+ * Graphite structure + process-cyan action color + four signal colors for cliché health.
+ */
+
+@theme inline {
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 10px);
+  --radius-3xl: calc(var(--radius) + 14px);
+  --radius-4xl: calc(var(--radius) + 18px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Cliché health signals */
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-ok-ink: var(--ok-ink);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-ink: var(--warn-ink);
+  --color-high: var(--high);
+  --color-high-soft: var(--high-soft);
+  --color-high-ink: var(--high-ink);
+  --color-critical: var(--critical);
+  --color-critical-soft: var(--critical-soft);
+  --color-critical-ink: var(--critical-ink);
+  --color-retired: var(--retired);
+  --color-retired-soft: var(--retired-soft);
+  --color-retired-ink: var(--retired-ink);
+
+  /* Google sign-in button (brand-mandated colors) */
+  --color-google: var(--google-bg);
+  --color-google-hover: var(--google-hover);
+  --color-google-border: var(--google-border);
+  --color-google-foreground: var(--google-fg);
+
+  /* Printing inks for color chips */
+  --color-ink-cyan: var(--ink-cyan);
+  --color-ink-magenta: var(--ink-magenta);
+  --color-ink-yellow: var(--ink-yellow);
+  --color-ink-black: var(--ink-black);
+  --color-ink-white: var(--ink-white);
+  --color-ink-varnish: var(--ink-varnish);
+  --color-ink-pantone: var(--ink-pantone);
+  --color-ink-custom: var(--ink-custom);
+}
+
+:root {
+  --radius: 0.375rem;
+
+  --background: oklch(0.968 0.004 95);
+  --foreground: oklch(0.21 0.012 255);
+  --card: oklch(0.995 0.002 95);
+  --card-foreground: oklch(0.21 0.012 255);
+  --popover: oklch(0.995 0.002 95);
+  --popover-foreground: oklch(0.21 0.012 255);
+  --primary: oklch(0.53 0.13 232);
+  --primary-foreground: oklch(0.985 0.005 230);
+  --primary-soft: oklch(0.94 0.035 228);
+  --secondary: oklch(0.925 0.006 95);
+  --secondary-foreground: oklch(0.25 0.012 255);
+  --muted: oklch(0.935 0.005 95);
+  --muted-foreground: oklch(0.5 0.014 255);
+  --accent: oklch(0.925 0.008 230);
+  --accent-foreground: oklch(0.21 0.012 255);
+  --destructive: oklch(0.56 0.21 27);
+  --destructive-foreground: oklch(0.985 0.005 27);
+  --border: oklch(0.88 0.006 95);
+  --input: oklch(0.85 0.008 95);
+  --ring: oklch(0.6 0.12 232);
+
+  --chart-1: oklch(0.53 0.13 232);
+  --chart-2: oklch(0.7 0.12 200);
+  --chart-3: oklch(0.6 0.15 150);
+  --chart-4: oklch(0.72 0.16 60);
+  --chart-5: oklch(0.55 0.2 350);
+
+  --sidebar: oklch(0.2 0.01 255);
+  --sidebar-foreground: oklch(0.93 0.005 255);
+  --sidebar-muted: oklch(0.64 0.012 255);
+  --sidebar-primary: oklch(0.74 0.12 222);
+  --sidebar-primary-foreground: oklch(0.18 0.02 240);
+  --sidebar-accent: oklch(0.27 0.012 255);
+  --sidebar-accent-foreground: oklch(0.98 0.004 255);
+  --sidebar-border: oklch(0.3 0.012 255);
+  --sidebar-ring: oklch(0.74 0.12 222);
+
+  --ok: oklch(0.62 0.15 152);
+  --ok-soft: oklch(0.95 0.045 152);
+  --ok-ink: oklch(0.42 0.11 152);
+  --warn: oklch(0.83 0.16 92);
+  --warn-soft: oklch(0.96 0.07 95);
+  --warn-ink: oklch(0.47 0.1 80);
+  --high: oklch(0.7 0.17 52);
+  --high-soft: oklch(0.95 0.05 60);
+  --high-ink: oklch(0.5 0.15 45);
+  --critical: oklch(0.58 0.21 27);
+  --critical-soft: oklch(0.95 0.04 25);
+  --critical-ink: oklch(0.47 0.19 27);
+  --retired: oklch(0.62 0.01 255);
+  --retired-soft: oklch(0.93 0.004 255);
+  --retired-ink: oklch(0.45 0.012 255);
+
+  --ink-cyan: oklch(0.72 0.14 218);
+  --ink-magenta: oklch(0.58 0.24 352);
+  --ink-yellow: oklch(0.9 0.17 100);
+  --ink-black: oklch(0.18 0.005 255);
+  --ink-white: oklch(1 0 0);
+  --ink-varnish: oklch(0.93 0.03 90);
+  --ink-pantone: oklch(0.6 0.19 35);
+  --ink-custom: oklch(0.62 0.08 290);
+
+  /* Google brand guideline values (light theme) */
+  --google-bg: #ffffff;
+  --google-hover: #f7f8f8;
+  --google-border: #747775;
+  --google-fg: #1f1f1f;
+
+  --shadow-card: 0 1px 0 oklch(0.21 0.012 255 / 4%), 0 1px 3px oklch(0.21 0.012 255 / 6%);
+  --shadow-raised: 0 10px 30px -12px oklch(0.21 0.012 255 / 25%);
+  --gradient-varnish: linear-gradient(135deg, oklch(0.97 0.02 90), oklch(0.86 0.04 85) 50%, oklch(0.97 0.02 90));
+  --gradient-pantone: conic-gradient(from 45deg, oklch(0.6 0.19 35), oklch(0.55 0.16 300), oklch(0.6 0.14 160), oklch(0.6 0.19 35));
+  --pattern-registration: radial-gradient(circle at 1px 1px, oklch(1 0 0 / 7%) 1px, transparent 0);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "tnum";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Avoid number spinners for quick meter entry */
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+@utility eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+@utility shadow-raised {
+  box-shadow: var(--shadow-raised);
+}
+
+@utility bg-varnish {
+  background-image: var(--gradient-varnish);
+}
+
+@utility bg-pantone {
+  background-image: var(--gradient-pantone);
+}
+
+@utility bg-registration {
+  background-image: var(--pattern-registration);
+  background-size: 18px 18px;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-rise {
+  animation: rise-in 0.28s ease-out both;
+}
